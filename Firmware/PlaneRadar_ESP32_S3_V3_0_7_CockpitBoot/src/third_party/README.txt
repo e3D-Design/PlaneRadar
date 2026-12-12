@@ -1,0 +1,1 @@
+Optional stb_image.h (official nothings/stb upstream). Copy the existing local header from your working V3.0.0 (or another working version) into this directory. No auto-download. Upstream license is embedded in the header.
