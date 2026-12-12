@@ -1,0 +1,23 @@
+name: Publish CockpitBoot v3.0.7
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cockpitboot-307.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'e3D-Design/PlaneRadar' && github.event.before == '13ea16da72ddf31146c8671abdcd3ba768cfe420'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the original archive and publish v3.0.7
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: e3D-Design/PlaneRadar
+        run: |
+          set -euo pipefail
+          file=PlaneRadar-S3-v3.0.7-CockpitBoot.zip
+          gh api "repos/$GH_REPO/contents/Downloads/$file?ref=13ea16da72ddf31146c8671abdcd3ba768cfe420" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          echo "a629001025c31c7676a38c4bb3713d09fdd0c268f192e26dfeb38090ed550d01  $file" | sha256sum --check
+          gh release create v3.0.7 "$file" --target 13ea16da72ddf31146c8671abdcd3ba768cfe420 --title 'PlaneRadar – ESP32-S3 v3.0.7 CockpitBoot' --notes 'ESP32-S3 N16R8 · GC9A01 (240 × 240). Startsequenz mit Zeiger-Selbsttest. Den Sketch als PlaneRadar-S3-v3.0.7-CockpitBoot.zip herunterladen und entpacken. [Anleitung](https://github.com/e3D-Design/PlaneRadar/tree/v3.0.7/Firmware/PlaneRadar_ESP32_S3_V3_0_7_CockpitBoot). Render-Test bestanden, Hardwaretest dieses Pakets offen. Flugdaten von [adsb.fi](https://adsb.fi/) für private, nichtkommerzielle Nutzung. [WROOM-Version](https://github.com/e3D-Design/PlaneRadar/releases/tag/v1.0.0).'
