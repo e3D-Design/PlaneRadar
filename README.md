@@ -6,12 +6,17 @@ PlaneRadar zeigt den Flugverkehr rund um einen frei wählbaren Standort auf eine
 
 | Board | Firmware | Einstieg |
 | --- | --- | --- |
-| ESP32-S3 N16R8 · 16 MB Flash · 8 MB OPI PSRAM | **v3.0.7 CockpitBoot** | [Sketch-ZIP herunterladen](https://github.com/e3D-Design/PlaneRadar/raw/refs/heads/main/Downloads/PlaneRadar-S3-v3.0.7-CockpitBoot.zip) · [Anleitung und Pins](Firmware/PlaneRadar_ESP32_S3_V3_0_7_CockpitBoot/README.md) |
+| ESP32-S3 N16R8 · **2,1 Zoll GC9B72 · 360 × 360** | **v3.2.1 CockpitBoot** · optionaler BME280 | [Sketch-ZIP mit Quellcode, Treibern und Anleitung herunterladen](https://github.com/e3D-Design/PlaneRadar/raw/refs/heads/main/Downloads/PlaneRadar_S3_V3_2_1_GC9B72.zip) |
+| ESP32-S3 N16R8 · GC9A01 240 × 240 · 16 MB Flash · 8 MB OPI PSRAM | **v3.0.7 CockpitBoot** | [Sketch-ZIP herunterladen](https://github.com/e3D-Design/PlaneRadar/raw/refs/heads/main/Downloads/PlaneRadar-S3-v3.0.7-CockpitBoot.zip) · [Anleitung und Pins](Firmware/PlaneRadar_ESP32_S3_V3_0_7_CockpitBoot/README.md) |
 | ESP32-WROOM-32 · 4 MB Flash | Hybrid V1.13 · Maker Edition V1.0 | [Quellcode](Firmware/PlaneRadar_ESP32_WROOM32_Arduino_Hybrid_V1_13/) · [Release](https://github.com/e3D-Design/PlaneRadar/releases/tag/v1.0.0) |
 
 [3D-Druckdateien auf MakerWorld](https://makerworld.com/models/3760687) · [Änderungen](CHANGELOG.md) · [Quellen und Lizenzen](THIRD_PARTY_NOTICES.md)
 
-## ESP32-S3 · CockpitBoot
+## ESP32-S3 · V3.2.1 · GC9B72 (360 × 360)
+
+Das ZIP vollständig entpacken. Board.profil und src im Sketch-Ordner belassen. START_HIER.txt erklärt die Einrichtung. Der optionale BME280 nutzt SDA an GPIO 15 und SCL an GPIO 16. LovyanGFX 1.3.0, ArduinoJson 7.4.2 und WiFiManager 2.0.17 installieren. Bosch-Treiber und JPEG-Decoder sind enthalten.
+
+## ESP32-S3 · V3.0.7 · GC9A01 (240 × 240)
 
 Beim Einschalten baut sich das Zifferblatt auf und der Zeiger fährt einmal rundum. Unter **Uhr → Startanimation** lässt sich die Sequenz abschalten. Der Sketch ist für das GC9A01 mit 240 × 240 Pixeln konfiguriert.
 
